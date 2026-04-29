@@ -41,23 +41,8 @@
     <nav id="mainNav" class="glass-nav">
 
         <button class="hero-cta nav-cta" data-href="#contact">
-            <span class="hero-cta-text"><span class="text-yellow">Get</span> <span class="text-red">Quote</span></span>
+            <span class="hero-cta-text">Get Quote</span>
         </button>
-        <div class="nav-music-group">
-            <button class="nav-music-toggle music-toggle" id="musicToggleBtn" onclick="handleMusicBtn()" title="Play/Pause Music">
-                <svg id="musicPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                <svg id="musicPauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                    <rect x="6" y="4" width="4" height="16"></rect>
-                    <rect x="14" y="4" width="4" height="16"></rect>
-                </svg>
-                <svg id="musicReplayIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                    <polyline points="3 3 3 8 8 8"></polyline>
-                </svg>
-            </button>
-        </div>
         <button id="menuToggle" aria-label="Toggle Menu">
             <span></span>
             <span></span>
@@ -93,7 +78,7 @@
     </div>
 
     <!-- Mobile Menu Overlay -->
-    <div id="mobileMenu" class="mobile-menu hidden">
+    <div id="mobileMenu" class="mobile-menu">
         <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#services">Services</a></li>
@@ -111,9 +96,9 @@
         <section id="home" class="hero fade-in">
             <div class="hero-bg-slider">
                 <div class="slide active" style="background-image: url('Llaci-pics/homeScreenPics/0a776d8e-05bd-435d-9b43-e329212aef47(1).jpg');"></div>
-                <div class="slide" style="background-image: url('Llaci-pics/homeScreenPics/0f813b12-9103-445f-bc07-0cc7ad127191(1).jpg');"></div>
-                <div class="slide" style="background-image: url('Llaci-pics/homeScreenPics/108c9308-daac-420d-bf2d-4a6520019b6b(1).jpg');"></div>
-                <div class="slide" style="background-image: url('Llaci-pics/homeScreenPics/3e755036-a88d-494a-b382-c085966f0dd8.jpg');"></div>
+                <div class="slide" style="background-image: url('Llaci-pics/homeScreenPics/1b4b381f-5fe8-4b48-924a-4c499df1572a(1).jpg');"></div>
+                <div class="slide" style="background-image: url('Llaci-pics/homeScreenPics/7d3a853b-dfd6-4ad8-83d2-ef98a557d7df.jpg');"></div>
+                <div class="slide" style="background-image: url('Llaci-pics/homeScreenPics/912e23eb-9d44-44ce-bbed-c9fa60b445b2.jpg');"></div>
                 <div class="hero-overlay"></div>
             </div>
             <div class="hero-content">
@@ -137,149 +122,150 @@
             </div>
         </section>
 
-        <section id="services-list" class="services-section fade-in">
-            <div class="services-bg-slider" id="servicesBgSlider">
-                <div class="services-bg-overlay"></div>
-            </div>
-            <div class="services-stack">
-                <!-- Basic Package -->
-                <div class="service-row service-card" id="cardBasic">
-                    <div class="service-info card-header">
-                        <h3>Dreamscape Design</h3>
-                        <p class="service-desc">Our landscape design service offers a comprehensive approach to indoor renovation & outdoor beautification, providing custom solutions that fit your dreamscape's unique shape and your personal style. From initial concept to final implementation, we ensure every detail contributes to a cohesive and stunning dreamscape.</p>
-                        <ul class="service-features">
-                            <li>Custom designs</li>
-                            <li>Cohesive dreamscapes</li>
-                            <li>Personalized service</li>
-                        </ul>
-                    </div>
-                    <div class="service-media slideshow-container">
-                        <div class="slideshow-wrapper" id="slideshowDesign">
-                            <!-- Dynamic images injected via app.js -->
+        <div class="services-wrapper">
+            <!-- Dreamscape Design Section -->
+            <section id="service-design" class="services-section fade-in">
+                <div class="services-stack">
+                    <div class="split-layout-row">
+                        <div class="preview-card">
+                            <img src="Llaci-pics/Dreamscape Design/05c28d8b-743e-4b6c-8371-bd396dcd524b(1).jpg" alt="Landscape Design Preview">
                         </div>
-                        <button class="slide-nav prev-arrow" aria-label="Previous image">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                        </button>
-                        <button class="slide-nav next-arrow" aria-label="Next image">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Super Package -->
-                <div class="service-row reverse service-card" id="cardSuper">
-                    <div class="service-info card-header">
-                        <h3>Dreamscape Construction</h3>
-                        <p class="service-desc">Transform your indoor & outdoor spaces with our custom dreamscape construction services. Our work is backed by quality craftsmanship, durable materials, a keen eye for design and a 10-year warranty.</p>
-                        <ul class="service-features">
-                            <li>House Builds & Renovations</li>
-                            <li>Interlocking & Stonework</li>
-                            <li>Outdoor Structures (Decks, Gazebos, Fences, & more)</li>
-                            <li>Garden Beds & Sod Installation</li>
-                            <li>Pools & Ponds</li>
-                            <li>Grading, Resloping & Escavation</li>
-                            <li>Demolition & Disposal</li>
-                            <li>Tree Removal</li>
-                            <li>Snow Removal</li>
-                            <li class="no-bullet">... And much, much more!</li>
-                        </ul>
-                    </div>
-                    <div class="service-media slideshow-container">
-                        <div class="slideshow-wrapper" id="slideshowConstruction">
-                            <!-- Dynamic images injected via app.js -->
-                        </div>
-                        <button class="slide-nav prev-arrow" aria-label="Previous image">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                        </button>
-                        <button class="slide-nav next-arrow" aria-label="Next image">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Luxury Package -->
-                <div class="service-row service-card" id="cardLuxury">
-                    <div class="service-info card-header">
-                        <h3>Dreamscape Maintenance</h3>
-                        <p class="service-desc">Keep your dreamscape looking its best year-round with our professional maintenance service. From routine lawn care to seasonal planting and pruning, our team is dedicated to preserving the beauty and health of your dreamscape.<br><br>With our service, trust in a team that understands the importance of detail, seasonal variations, and the unique needs of your dreamscape, ensuring it thrives all year round.</p>
-                        <ul class="service-features">
-                            <li>Routine care</li>
-                            <li>Seasonal adjustments</li>
-                            <li>Health-focused</li>
-                        </ul>
-                    </div>
-                    <div class="service-media slideshow-container">
-                        <div class="slideshow-wrapper" id="slideshowMaintenance">
-                            <!-- Dynamic images injected via app.js -->
-                        </div>
-                        <button class="slide-nav prev-arrow" aria-label="Previous image">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                        </button>
-                        <button class="slide-nav next-arrow" aria-label="Next image">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Additional Services -->
-                <div class="service-row reverse service-card" id="cardAdditional">
-                    <div class="service-info card-header">
-                        <h3>Additional Services</h3>
-                        <p class="service-desc">Targeted services to handle specific landscaping needs and enhance your outdoor living experience.</p>
-                        <ul class="service-features">
-                            <li>Custom Lighting</li>
-                            <li>Patio Installation</li>
-                            <li>Pool Design</li>
-                            <li>Outdoor Kitchens</li>
-                            <li>Sodding & Seeding</li>
-                            <li>Tree Removal</li>
-                        </ul>
-                    </div>
-                    <div class="service-media promo-display">
-                        <div class="promo-tag glass-card">
-                            <h4>Special Offers</h4>
-                            <p>First time customers get a <span class="highlight">Free Consultation</span> on design projects!</p>
-                            <br>
-                            <h4>Maintenance Plans</h4>
-                            <p>Available weekly, bi-weekly, or monthly.</p>
-                            <ul class="promo-list">
-                                <li>Weekly: <strong>10% Discount</strong></li>
-                                <li>Bi-weekly: <strong>5% Discount</strong></li>
-                            </ul>
+                        <div class="service-card" id="cardBasic">
+                            <div class="service-info card-header">
+                                <h3>Dreamscape Design</h3>
+                                <p class="service-desc">Our landscape design service offers a comprehensive approach to indoor renovation & outdoor beautification, providing custom solutions that fit your dreamscape's unique shape and your personal style. From initial concept to final implementation, we ensure every detail contributes to a cohesive and stunning dreamscape.</p>
+                                <ul class="service-features">
+                                    <li>Custom designs</li>
+                                    <li>Cohesive dreamscapes</li>
+                                    <li>Personalized service</li>
+                                </ul>
+                                <button class="ghost-button view-project-btn" data-section="design">View Full Project</button>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-            </div>
-        </section>
+            <!-- Dreamscape Construction Section -->
+            <section id="service-construction" class="services-section fade-in">
+                <div class="services-stack">
+                    <div class="split-layout-row reverse">
+                        <div class="service-card" id="cardSuper">
+                            <div class="service-info card-header">
+                                <h3>Dreamscape Construction</h3>
+                                <p class="service-desc">Transform your indoor & outdoor spaces with our custom dreamscape construction services. Our work is backed by quality craftsmanship, durable materials, a keen eye for design and a 10-year warranty.</p>
+                                <ul class="service-features">
+                                    <li>House Builds &amp; Renovations</li>
+                                    <li>Interlocking &amp; Stonework</li>
+                                    <li>Outdoor Structures (Decks, Gazebos, Fences, &amp; more)</li>
+                                    <li>Garden Beds &amp; Sod Installation</li>
+                                    <li>Pools &amp; Ponds</li>
+                                    <li>Grading, Resloping &amp; Escavation</li>
+                                    <li>Demolition &amp; Disposal</li>
+                                    <li>Tree Removal</li>
+                                    <li>Snow Removal</li>
+                                    <li class="no-bullet">... And much, much more!</li>
+                                </ul>
+                                <button class="ghost-button view-project-btn" data-section="construction">View Full Project</button>
+                            </div>
+                        </div>
+                        <div class="preview-card">
+                            <img src="Llaci-pics/Dreamscape Construction/029055ad-e09c-49ae-aa79-9dd277c389d9(1).jpg" alt="Landscape Construction Preview">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dreamscape Maintenance Section -->
+            <section id="service-maintenance" class="services-section fade-in">
+                <div class="services-stack">
+                    <div class="split-layout-row">
+                        <div class="preview-card">
+                            <img src="Llaci-pics/Dreamscape Maintenance_/0b5a2ccf-ba5c-41ec-a434-870de2c9058c.jpg" alt="Landscape Maintenance Preview">
+                        </div>
+                        <div class="service-card" id="cardLuxury">
+                            <div class="service-info card-header">
+                                <h3>Dreamscape Maintenance</h3>
+                                <p class="service-desc">Keep your dreamscape looking its best year-round with our professional maintenance service. From routine lawn care to seasonal planting and pruning, our team is dedicated to preserving the beauty and health of your dreamscape.<br><br>With our service, trust in a team that understands the importance of detail, seasonal variations, and the unique needs of your dreamscape, ensuring it thrives all year round.</p>
+                                <ul class="service-features">
+                                    <li>Routine care</li>
+                                    <li>Seasonal adjustments</li>
+                                    <li>Health-focused</li>
+                                </ul>
+                                <button class="ghost-button view-project-btn" data-section="maintenance">View Full Project</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional Services & Offers Section -->
+            <section id="service-extras" class="services-section fade-in parallax-section">
+                <div class="section-bg section-bg-extras"></div>
+                <div class="parallax-overlay"></div>
+                <div class="services-stack parallax-content">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto; width: 100%;">
+                        <!-- Additional Services Card -->
+                        <div class="service-card premium-glass-card" id="cardAdditional">
+                            <div class="service-info card-header">
+                                <h3>Additional Services</h3>
+                                <p class="service-desc">Targeted services to handle specific landscaping needs and enhance your outdoor living experience.</p>
+                                <ul class="service-features">
+                                    <li>Custom Lighting</li>
+                                    <li>Patio Installation</li>
+                                    <li>Pool Design</li>
+                                    <li>Outdoor Kitchens</li>
+                                    <li>Sodding &amp; Seeding</li>
+                                    <li>Tree Removal</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Special Offers Card -->
+                        <div id="cardOffers" class="offers-card service-card premium-glass-card">
+                            <div class="offers-header">
+                                <h3 class="offers-title">Special Offers</h3>
+                                <p class="offers-subtitle">Exclusive deals for new and returning clients</p>
+                            </div>
+                            <div class="offers-grid">
+                                <div class="offer-item">
+                                    <div class="offer-label">New Clients</div>
+                                    <h4 class="offer-name">Free Consultation</h4>
+                                    <p class="offer-detail">First-time customers receive a complimentary consultation on any design project — no commitment required.</p>
+                                </div>
+                                <div class="offer-divider"></div>
+                                <div class="offer-item">
+                                    <div class="offer-label">Maintenance Plans</div>
+                                    <h4 class="offer-name">Recurring Discounts</h4>
+                                    <p class="offer-detail">Save more with a regular schedule.</p>
+                                    <ul class="offer-rates">
+                                        <li><span class="offer-rate-plan">Weekly</span><span class="offer-rate-value">10% off</span></li>
+                                        <li><span class="offer-rate-plan">Bi-weekly</span><span class="offer-rate-value">5% off</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
         <!-- Gallery Section -->
         <section id="gallery" class="gallery-section fade-in">
             <div class="services-heading-block">
-                <h2 class="section-heading services-title">Gallery</h2>
+                <h2 class="section-heading services-title">Our Portfolio</h2>
                 <p class="services-tagline">Visualizing the Lotus transformation.</p>
-                
-                <div class="gallery-dropdown-wrap">
-                    <button id="galleryDropdownBtn" class="gallery-dropdown-btn">
-                        <span>View All Categories</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </button>
-                    <div id="galleryDropdownMenu" class="gallery-dropdown-content hidden">
-                        <button class="filter-btn active" data-filter="all">All Projects</button>
-                        <button class="filter-btn" data-filter="design">Design</button>
-                        <button class="filter-btn" data-filter="construction">Construction</button>
-                        <button class="filter-btn" data-filter="maintenance">Maintenance</button>
+            </div>
+            
+            <div class="gallery-treadmill-container">
+                <div class="gallery-treadmill-wrapper">
+                    <div class="gallery-treadmill-track" id="galleryTrack">
+                        <!-- Dynamic images injected via app.js -->
                     </div>
                 </div>
             </div>
-
-            <div id="fullGalleryGrid" class="gallery-grid expanded-only hidden">
-                <!-- Dynamic images injected via app.js -->
-            </div>
-
-            <div class="gallery-grid preview-grid">
-                <!-- Random previews injected via app.js -->
+            
+            <div class="view-all-gallery-container">
+                <button class="ghost-button view-all-gallery-btn" id="viewAllGalleryBtn">Explore Complete Portfolio</button>
             </div>
         </section>
 
@@ -289,37 +275,28 @@
                 <h2 class="section-heading services-title">Testimonials</h2>
                 <p class="services-tagline">What our clients say about Lotus.</p>
             </div>
-            <div class="testimonial-slider">
-                <!-- Testimonial 2 -->
-                <!-- Testimonial 1 -->
-                <div class="testimonial-card glass-card">
-                    <div class="notepad-section-tag">Client Testimonial</div>
-                    <blockquote class="testimonial-text">
-                        "LLACI truly turned my landscaping dreams into reality. Their unique designs and high-quality craftsmanship exceeded my expectations. I highly recommend them for anyone looking for top-notch professionalism and stunning landscapes."
-                    </blockquote>
-                    <cite class="testimonial-author">— Richard K.</cite>
+            <div class="testimonials-grid">
+                <div class="premium-testimonial-card">
+                    <blockquote class="testimonial-text">"LLACI truly turned my landscaping dreams into reality. Their unique designs and high-quality craftsmanship exceeded my expectations. I highly recommend them for anyone looking for top-notch professionalism and stunning landscapes."</blockquote>
+                    <cite class="testimonial-author">Richard K.</cite>
                 </div>
-
-                <div class="testimonial-card glass-card">
-                    <p class="testimonial-text">"Lotus Landscaping transformed our backyard into a private oasis. Their attention to detail and creative design exceeded all our expectations."</p>
-                    <p class="testimonial-author">— Michael & Sarah, Toronto</p>
+                <div class="premium-testimonial-card">
+                    <blockquote class="testimonial-text">"Lotus Landscaping transformed our backyard into a private oasis. Their attention to detail and creative design exceeded all our expectations."</blockquote>
+                    <cite class="testimonial-author">Michael &amp; Sarah &mdash; Toronto</cite>
                 </div>
-                <div class="testimonial-card glass-card">
-                    <p class="testimonial-text">"Professional, reliable, and incredibly talented. The construction team was a pleasure to work with throughout the entire project."</p>
-                    <p class="testimonial-author">— David Chen, Oakville</p>
+                <div class="premium-testimonial-card">
+                    <blockquote class="testimonial-text">"Professional, reliable, and incredibly talented. The construction team was a pleasure to work with throughout the entire project."</blockquote>
+                    <cite class="testimonial-author">David Chen &mdash; Oakville</cite>
                 </div>
-                <div class="testimonial-card glass-card">
-                    <p class="testimonial-text">"Our garden has never looked better. The maintenance team treats our landscape as if it were their own. Truly exceptional service."</p>
-                    <p class="testimonial-author">— Elena Rodriguez, Mississauga</p>
+                <div class="premium-testimonial-card">
+                    <blockquote class="testimonial-text">"Our garden has never looked better. The maintenance team treats our landscape as if it were their own. Truly exceptional service."</blockquote>
+                    <cite class="testimonial-author">Elena Rodriguez &mdash; Mississauga</cite>
                 </div>
-
-                <!-- Success Story -->
-                <div class="testimonial-card glass-card">
-                    <div class="notepad-section-tag" style="color: var(--accent-color);">Client Success Story</div>
-                    <p class="testimonial-text" style="font-style: normal; font-size: 1.1rem;">
-                        One of our most memorable success stories is when we rebuilt an old, broken-down, candle-making workshop into a dream mancave/guest house. The client was thrilled with the transformation and it was a project that truly showcased our expertise and creativity.
-                    </p>
-                </div>
+            </div>
+            
+            <div class="premium-testimonial-card success-story-card">
+                <div class="success-label">Client Success Story</div>
+                <p class="testimonial-text">One of our most memorable projects: we rebuilt an old, broken-down workshop into a dream mancave and guest house. The transformation showcased the full range of our design and construction expertise.</p>
             </div>
         </section>
 
@@ -487,11 +464,19 @@
         </div>
     </footer>
 
-    <!-- Background Music -->
-    <audio id="bgMusic" loop preload="auto">
-        <source src="Beres Hammond - I Feel Good - Karaoke Version from Zoom Karaoke - Zoom Karaoke Official (128k).mp3" type="audio/mpeg">
-    </audio>
 
+    <!-- Full-Screen Gallery Grid Modal -->
+    <div id="galleryGridModal" class="grid-modal hidden">
+        <div class="grid-modal-header">
+            <h3 class="grid-modal-title">All Projects</h3>
+            <span class="grid-modal-close" id="gridModalClose">&times;</span>
+        </div>
+        <div class="grid-modal-scroll-area">
+            <div class="grid-modal-content" id="galleryGridModalContent">
+                <!-- Thumbnails injected via app.js -->
+            </div>
+        </div>
+    </div>
 
     <!-- Lightbox for Image Expansion -->
     <div id="lightbox" class="lightbox">

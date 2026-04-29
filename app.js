@@ -182,12 +182,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initHeroSlider();
-    initServicesBgSlider();
     if (typeof gsap !== 'undefined' && typeof lottie !== 'undefined') {
         initAdvancedAnimations();
     }
     initServiceSlideshows();
-    initGalleryExpander();
+    initGalleryTreadmill();
     initLightbox(); // Initialize the enhanced lightbox
 });
 
@@ -297,38 +296,22 @@ function renderDynamicPhotos() {
         heroSlider.appendChild(overlay);
     }
 
-    // 2. Services section background slider (home photos)
-    const servicesBgSlider = document.getElementById('servicesBgSlider');
-    if (servicesBgSlider && data.home) {
-        const overlay = servicesBgSlider.querySelector('.services-bg-overlay');
-        data.home.forEach((src, index) => {
-            const slide = document.createElement('div');
-            slide.className = `slide ${index === 0 ? 'active' : ''}`;
-            slide.style.backgroundImage = `url('${src}')`;
-            servicesBgSlider.insertBefore(slide, overlay);
+    // 3. Service Background Button Setup
+    document.querySelectorAll('.view-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const section = btn.getAttribute('data-section');
+            let images = [];
+            
+            if (section === 'extras') {
+                images = data.home || [];
+            } else if (data[section]) {
+                images = data[section];
+            }
+            
+            if (images.length > 0 && window.openGridModal) {
+                window.openGridModal(images);
+            }
         });
-    }
-
-    // 3. Service Slideshows
-    const configs = [
-        { id: 'slideshowDesign', images: data.design, alt: 'Design' },
-        { id: 'slideshowConstruction', images: data.construction, alt: 'Construction' },
-        { id: 'slideshowMaintenance', images: data.maintenance, alt: 'Maintenance' }
-    ];
-
-    configs.forEach(config => {
-        const wrapper = document.getElementById(config.id);
-        if (wrapper && config.images) {
-            wrapper.innerHTML = ''; // Clear existing
-            config.images.forEach((src, index) => {
-                const img = document.createElement('img');
-                img.src = src;
-                img.alt = `${config.alt} ${index + 1}`;
-                img.className = `slide ${index === 0 ? 'active' : ''}`;
-                img.loading = 'lazy'; // Performance optimization
-                wrapper.appendChild(img);
-            });
-        }
     });
 
     // 3. Random Gallery Previews
@@ -380,20 +363,6 @@ function initHeroSlider() {
     }, slideInterval);
 }
 
-// =============================================
-// Services Section Background Slider
-// =============================================
-function initServicesBgSlider() {
-    const slides = document.querySelectorAll('#servicesBgSlider .slide');
-    if (slides.length === 0) return;
-
-    let current = 0;
-    setInterval(() => {
-        slides[current].classList.remove('active');
-        current = (current + 1) % slides.length;
-        slides[current].classList.add('active');
-    }, 6000);
-}
 
 // =============================================
 // Advanced Animations (GSAP, Canvas, Lottie)
@@ -428,17 +397,6 @@ function initAdvancedAnimations() {
         }
     );
 
-    // 2. Parallax for Services Background slider
-    gsap.to('#servicesBgSlider', {
-        y: '16%',
-        ease: 'none',
-        scrollTrigger: {
-            trigger: '.services-section',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-        }
-    });
 
     // Unified Section Fade-in (handled by IntersectionObserver for simplicity and performance)
     // We can also add a subtle GSAP flourish here if needed, but the user requested "not separate transitions"
@@ -477,9 +435,10 @@ function initAdvancedAnimations() {
         ease: 'power2.out'
     });
 
-    // Service rows will now use the standard professional fade-in transition
+    // Service rows dynamic scaling
     const serviceRows = gsap.utils.toArray('.service-row');
     serviceRows.forEach((row) => {
+        // Base row animation
         gsap.from(row, {
             scrollTrigger: {
                 trigger: row,
@@ -862,158 +821,111 @@ function initServiceSlideshows() {
 // =============================================
 // Gallery Expander & Filtering
 // =============================================
-function initGalleryExpander() {
-    const dropdownBtn = document.getElementById('galleryDropdownBtn');
-    const dropdownMenu = document.getElementById('galleryDropdownMenu');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const fullGrid = document.getElementById('fullGalleryGrid');
-    const previewGrid = document.querySelector('.preview-grid');
+// =============================================
+// Gallery Treadmill
+// =============================================
+function initGalleryTreadmill() {
+    const track = document.getElementById('galleryTrack');
+    const viewAllBtn = document.getElementById('viewAllGalleryBtn');
+    if (!track || !window.photoData) return;
 
-    if (!dropdownBtn || !fullGrid) return;
+    const data = window.photoData;
+    const allPhotos = [...(data.design || []), ...(data.construction || []), ...(data.maintenance || []), ...(data.home || [])];
+    
+    // Select ~20 random images for the treadmill
+    const treadmillCount = Math.min(20, allPhotos.length);
+    const shuffled = [...allPhotos].sort(() => 0.5 - Math.random());
+    const selectedPhotos = shuffled.slice(0, treadmillCount);
 
-    // Make preview images clickable
-    if (previewGrid) {
-        const previewImgs = previewGrid.querySelectorAll('.gallery-img');
-        const previewSources = Array.from(previewImgs).map(img => img.src);
-        previewImgs.forEach((img, index) => {
-            img.style.cursor = 'zoom-in';
-            img.addEventListener('click', () => {
-                if (window.openLightbox) {
-                    window.openLightbox(previewSources, index);
-                }
-            });
+    function createCard(src, index, isDuplicate) {
+        const card = document.createElement('div');
+        card.className = 'treadmill-card';
+        
+        const img = document.createElement('img');
+        img.src = src;
+        img.loading = isDuplicate ? 'lazy' : 'eager'; // eager load first batch
+        img.alt = `Gallery Project ${index + 1}`;
+        
+        card.appendChild(img);
+        
+        card.addEventListener('click', () => {
+            if (window.openLightbox) {
+                // Find index of this photo in the full array so the lightbox has everything
+                const fullIndex = allPhotos.indexOf(src);
+                window.openLightbox(allPhotos, fullIndex !== -1 ? fullIndex : 0);
+            }
+        });
+        
+        return card;
+    }
+
+    // 1. Add original set
+    selectedPhotos.forEach((src, index) => {
+        track.appendChild(createCard(src, index, false));
+    });
+
+    // 2. Add duplicate set for infinite loop
+    selectedPhotos.forEach((src, index) => {
+        track.appendChild(createCard(src, index, true));
+    });
+
+    // View All button functionality
+    if (viewAllBtn) {
+        viewAllBtn.addEventListener('click', () => {
+            if (window.openGridModal) {
+                window.openGridModal(allPhotos);
+            }
         });
     }
 
-    dropdownBtn.addEventListener('click', () => {
-        const isGridVisible = !fullGrid.classList.contains('hidden');
+    // Grid Modal Logic
+    const gridModal = document.getElementById('galleryGridModal');
+    const gridCloseBtn = document.getElementById('gridModalClose');
+    const gridContent = document.getElementById('galleryGridModalContent');
+
+    window.openGridModal = function(photos) {
+        if (!gridModal || !gridContent) return;
         
-        // If grid is already open, and we click the button, let's toggle it closed
-        if (isGridVisible) {
-            fullGrid.classList.add('hidden');
-            previewGrid.classList.remove('hidden');
-            dropdownBtn.querySelector('span').textContent = 'View All Categories';
-            dropdownBtn.classList.remove('active');
-            dropdownMenu.classList.add('hidden');
-            return;
-        }
-
-        const isHidden = dropdownMenu.classList.toggle('hidden');
-        dropdownBtn.classList.toggle('active', !isHidden);
+        gridModal.classList.remove('hidden');
         
-        if (!isHidden && fullGrid.innerHTML === '') {
-            renderGallery('all');
-            fullGrid.classList.remove('hidden');
-            previewGrid.classList.add('hidden');
-            dropdownBtn.querySelector('span').textContent = 'All Projects';
-        }
-    });
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter;
-            
-            // Update UI
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            dropdownMenu.classList.add('hidden');
-            dropdownBtn.classList.remove('active');
-            dropdownBtn.querySelector('span').textContent = btn.textContent;
-
-            // Render
-            renderGallery(filter);
-            fullGrid.classList.remove('hidden');
-            previewGrid.classList.add('hidden');
-
-            // Scroll slightly to grid if it was hidden
-            fullGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    });
-
-    function renderGallery(category) {
-        const data = window.photoData;
-        if (!data) return;
-
-        let photos = [];
-        if (category === 'all') {
-            photos = [...data.design, ...data.construction, ...data.maintenance];
-        } else {
-            photos = data[category] || [];
-        }
-
-        fullGrid.innerHTML = '';
-        const allSources = photos; // photos is already an array of sources
+        // Clear old content so filtered views work correctly
+        gridContent.innerHTML = '';
+        
         photos.forEach((src, index) => {
-            const item = document.createElement('div');
-            item.className = 'gallery-item glass-card fade-in visible';
-            
             const img = document.createElement('img');
             img.src = src;
-            img.alt = `Gallery Project ${index + 1}`;
-            img.className = 'gallery-img';
+            img.className = 'grid-thumbnail';
             img.loading = 'lazy';
+            img.alt = `Gallery Item ${index + 1}`;
             
             img.addEventListener('click', () => {
                 if (window.openLightbox) {
-                    window.openLightbox(allSources, index);
+                    window.openLightbox(photos, index);
                 }
             });
+            
+            gridContent.appendChild(img);
+        });
+    };
 
-            item.appendChild(img);
-            fullGrid.appendChild(item);
+    function closeGridModal() {
+        if (gridModal) {
+            gridModal.classList.add('hidden');
+        }
+    }
+
+    if (gridCloseBtn) {
+        gridCloseBtn.addEventListener('click', closeGridModal);
+    }
+
+    // Close on outside click
+    if (gridModal) {
+        gridModal.addEventListener('click', (e) => {
+            if (e.target === gridModal || e.target.classList.contains('grid-modal-scroll-area')) {
+                closeGridModal();
+            }
         });
     }
-
-    // Close dropdown when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
-            dropdownMenu.classList.add('hidden');
-            dropdownBtn.classList.remove('active');
-        }
-    });
 }
 
-/// Set the music button to a given state: 'play', 'pause', or 'replay'
-function setMusicIcon(state) {
-    document.getElementById('musicPlayIcon').style.display   = state === 'play'   ? '' : 'none';
-    document.getElementById('musicPauseIcon').style.display  = state === 'pause'  ? '' : 'none';
-    document.getElementById('musicReplayIcon').style.display = state === 'replay' ? '' : 'none';
 
-    const btn = document.getElementById('musicToggleBtn');
-    btn.classList.toggle('playing', state === 'pause');
-    btn.title = state === 'replay' ? 'Replay' : state === 'pause' ? 'Pause' : 'Play';
-}
-
-/// Single handler for the music button — play, pause, or replay depending on state
-function handleMusicBtn() {
-    const audio = document.getElementById('bgMusic');
-
-    if (audio.ended || (audio.paused && audio.currentTime === 0 && document.getElementById('musicReplayIcon').style.display !== 'none')) {
-        // Replay
-        audio.currentTime = 0;
-        audio.play()
-            .then(() => setMusicIcon('pause'))
-            .catch(err => {
-                console.error("Replay failed:", err);
-                alert("Click anywhere on the page first to allow music playback!");
-            });
-    } else if (audio.paused) {
-        audio.play()
-            .then(() => setMusicIcon('pause'))
-            .catch(err => {
-                console.error("Audio playback failed:", err);
-                alert("Click anywhere on the page first to allow music playback!");
-            });
-    } else {
-        audio.pause();
-        setMusicIcon('play');
-    }
-}
-
-/// Wire up the ended event once the DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-    const audio = document.getElementById('bgMusic');
-    if (audio) {
-        audio.addEventListener('ended', () => setMusicIcon('replay'));
-    }
-});
