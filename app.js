@@ -93,9 +93,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (btn.getAttribute('target') === '_blank') {
                         window.open(href, '_blank');
                     } else {
-                        const targetEl = document.querySelector(href);
-                        if (targetEl) {
-                            targetEl.scrollIntoView({ behavior: 'smooth' });
+                        if (href.startsWith('#')) {
+                            const targetEl = document.querySelector(href);
+                            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
                         } else {
                             window.location.href = href;
                         }
@@ -164,13 +164,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Scroll Effects for Navigation
     const nav = document.getElementById('mainNav');
+    const isHomePage = document.body.classList.contains('page-home');
+    const scrollThreshold = isHomePage ? 80 : 20;
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 20) {
+        if (window.scrollY > scrollThreshold) {
             nav.classList.add('scrolled');
         } else {
             nav.classList.remove('scrolled');
         }
-    });
+    }, { passive: true });
 
     // Initialize theme and advanced animations on load
     setTheme('light');
@@ -187,7 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     initServiceSlideshows();
     initGalleryTreadmill();
-    initLightbox(); // Initialize the enhanced lightbox
+    initLightbox();
+    initScrollToTop();
 });
 
 // =============================================
@@ -275,25 +278,20 @@ function renderDynamicPhotos() {
     const data = window.photoData;
     if (!data) return;
 
-    // 1. Home Slider
+    // 1. Home Slider (crossfade)
     const heroSlider = document.querySelector('.hero-bg-slider');
     if (heroSlider && data.home) {
-        heroSlider.innerHTML = ''; // Clear existing
+        // Remove existing slide imgs but keep the overlay
+        heroSlider.querySelectorAll('.hero-slide').forEach(el => el.remove());
+        const overlay = heroSlider.querySelector('.hero-overlay');
         data.home.forEach((src, index) => {
-            const slide = document.createElement('div');
-            slide.className = `slide ${index === 0 ? 'active' : ''}`;
-            slide.style.backgroundImage = `url('${src}')`;
-            slide.style.cursor = 'zoom-in';
-            slide.addEventListener('click', () => {
-                if (window.openLightbox) {
-                    window.openLightbox(data.home, index);
-                }
-            });
-            heroSlider.appendChild(slide);
+            const img = document.createElement('img');
+            img.className = `hero-slide${index === 0 ? ' active' : ''}`;
+            img.src = src;
+            img.alt = '';
+            img.setAttribute('aria-hidden', 'true');
+            heroSlider.insertBefore(img, overlay);
         });
-        const overlay = document.createElement('div');
-        overlay.className = 'hero-overlay';
-        heroSlider.appendChild(overlay);
     }
 
     // 3. Service Background Button Setup
@@ -350,17 +348,15 @@ function renderDynamicPhotos() {
 // Hero Background Slider
 // =============================================
 function initHeroSlider() {
-    const slides = document.querySelectorAll('.hero-bg-slider .slide');
+    const slides = document.querySelectorAll('.hero-bg-slider .hero-slide');
     if (slides.length === 0) return;
 
     let currentSlide = 0;
-    const slideInterval = 5000; // 5 seconds per slide
-
     setInterval(() => {
         slides[currentSlide].classList.remove('active');
         currentSlide = (currentSlide + 1) % slides.length;
         slides[currentSlide].classList.add('active');
-    }, slideInterval);
+    }, 5000);
 }
 
 
@@ -872,9 +868,7 @@ function initGalleryTreadmill() {
     // View All button functionality
     if (viewAllBtn) {
         viewAllBtn.addEventListener('click', () => {
-            if (window.openGridModal) {
-                window.openGridModal(allPhotos);
-            }
+            window.location.href = 'gallery.html';
         });
     }
 
@@ -929,3 +923,131 @@ function initGalleryTreadmill() {
 }
 
 
+
+
+// =============================================
+// FAQ Accordion Logic
+// =============================================
+function initFAQ() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        
+        question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            
+            // Close all
+            faqItems.forEach(otherItem => {
+                otherItem.classList.remove('active');
+                const otherAnswer = otherItem.querySelector('.faq-answer');
+                if (otherAnswer) {
+                    otherAnswer.style.maxHeight = null;
+                }
+            });
+            
+            // If it wasn't active, open it
+            if (!isActive) {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + "px";
+            }
+        });
+    });
+}
+
+// =============================================
+// Testimonials Slider Logic
+// =============================================
+function initTestimonialsSlider() {
+    const sliderContainer = document.querySelector('.testimonials-slider-container');
+    if (!sliderContainer) return;
+    
+    const slides = sliderContainer.querySelectorAll('.testimonial-slide');
+    const dots = sliderContainer.querySelectorAll('.slider-dots .dot');
+    const prevBtn = sliderContainer.querySelector('.prev-btn');
+    const nextBtn = sliderContainer.querySelector('.next-btn');
+    
+    if (slides.length <= 1) return;
+    
+    let currentSlide = 0;
+    let slideInterval;
+    const intervalTime = 6000; // 6 seconds
+    
+    const showSlide = (index) => {
+        // Remove active class from all
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        // Handle wrapping
+        currentSlide = (index + slides.length) % slides.length;
+        
+        // Add active to current
+        slides[currentSlide].classList.add('active');
+        if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+    };
+    
+    const nextSlide = () => showSlide(currentSlide + 1);
+    const prevSlide = () => showSlide(currentSlide - 1);
+    
+    const startSlideshow = () => {
+        stopSlideshow();
+        slideInterval = setInterval(nextSlide, intervalTime);
+    };
+    
+    const stopSlideshow = () => {
+        if (slideInterval) clearInterval(slideInterval);
+    };
+    
+    // Event Listeners
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            startSlideshow(); // Reset timer
+        });
+    }
+    
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            startSlideshow(); // Reset timer
+        });
+    }
+    
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showSlide(index);
+            startSlideshow(); // Reset timer
+        });
+    });
+    
+    // Pause on hover
+    sliderContainer.addEventListener('mouseenter', stopSlideshow);
+    sliderContainer.addEventListener('mouseleave', startSlideshow);
+    
+    // Start it up
+    startSlideshow();
+}
+
+// Initialize the new components on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', () => {
+    initFAQ();
+    initTestimonialsSlider();
+});
+
+// =============================================
+// Scroll-to-Top Button
+// =============================================
+function initScrollToTop() {
+    const btn = document.createElement('button');
+    btn.className = 'scroll-top-btn';
+    btn.setAttribute('aria-label', 'Scroll to top');
+    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
+    document.body.appendChild(btn);
+
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+}

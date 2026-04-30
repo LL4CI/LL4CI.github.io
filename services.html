@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Our Services — Lotus Landscaping & Construction Inc.</title>
+
+    <!-- Favicon — browser tab & bookmarks -->
+    <link rel="icon" type="image/png" href="Logo_transparent.png">
+    <link rel="apple-touch-icon" href="Logo_transparent.png">
+
+    <!-- Open Graph — Google search results, link previews, social shares -->
+    <meta name="description" content="Lotus Landscaping & Construction Inc. — crafting your dreamscape into reality, serving York Region, Durham and the GTA since 1999.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LLACI — Lotus Landscaping & Construction Inc.">
+    <meta property="og:description" content="Crafting your dreamscape into reality, serving York Region, Durham and the GTA since 1999.">
+    <meta property="og:image" content="Logo_transparent.png">
+    <meta property="og:image:alt" content="LLACI Logo — Lotus Landscaping & Construction Inc.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="Logo_transparent.png">
+
+    <!-- Use Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        .svc-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+        .svc-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Photo reel inside preview-card */
+        .service-photo-reel {
+            position: relative;
+        }
+        .service-photo-reel .reel-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity;
+        }
+        .service-photo-reel .reel-slide.active {
+            opacity: 1;
+        }
+    </style>
+
+    <!-- Dependencies for Advanced Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+</head>
+
+<body data-theme="light">
+    <!-- Particle System Canvas -->
+    <canvas id="particleCanvas" class="bg-canvas"></canvas>
+    <!-- Navigation -->
+    <nav id="mainNav" class="glass-nav">
+        <a href="index.html" class="logo">
+            <img class="nav-logo-img" src="Logo_transparent.png" alt="LLACI — Lotus Landscaping & Construction Inc.">
+        </a>
+        <button id="menuToggle" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+<div id="mobileMenu" class="mobile-menu">
+        <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#gallery">Gallery</a></li>
+            <li><a href="index.html#testimonials">Testimonials</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="index.html#learn">Resources</a></li>
+        </ul>
+    </div>
+
+
+    <main style="position: relative; padding-top: 100px;">
+        <section id="services-page-header" class="services-intro-section fade-in" style="min-height: auto; padding-top: 4rem; padding-bottom: 2rem;">
+            <div class="services-heading-block" style="margin-bottom: 2rem;">
+                <h1 class="section-heading services-title">Our Services</h1>
+                <p class="services-tagline">Explore our detailed service offerings and view project galleries.</p>
+            </div>
+        </section>
+
+        <div class="services-wrapper">
+            <!-- Dreamscape Design Section -->
+            <section id="service-design" class="services-section svc-reveal">
+                <div class="services-stack">
+                    <div class="split-layout-row">
+                        <div class="service-card" id="cardBasic">
+                            <div class="service-info card-header">
+                                <h3>Dreamscape Design</h3>
+                                <p class="service-desc">Our landscape design service offers a comprehensive approach to indoor renovation & outdoor beautification, providing custom solutions that fit your dreamscape's unique shape and your personal style. From initial concept to final implementation, we ensure every detail contributes to a cohesive and stunning dreamscape.</p>
+                                <ul class="service-features">
+                                    <li>Custom designs</li>
+                                    <li>Cohesive dreamscapes</li>
+                                    <li>Personalized service</li>
+                                </ul>
+                                <a href="gallery.html?filter=design" class="ghost-button">View Full Design Gallery</a>
+                            </div>
+                        </div>
+                        <div class="preview-card service-photo-reel" data-category="design">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dreamscape Construction Section -->
+            <section id="service-construction" class="services-section svc-reveal">
+                <div class="services-stack">
+                    <div class="split-layout-row">
+                        <div class="service-card" id="cardSuper">
+                            <div class="service-info card-header">
+                                <h3>Dreamscape Construction</h3>
+                                <p class="service-desc">Transform your indoor & outdoor spaces with our custom dreamscape construction services. Our work is backed by quality craftsmanship, durable materials, a keen eye for design and a 10-year warranty.</p>
+                                <ul class="service-features">
+                                    <li>House Builds &amp; Renovations</li>
+                                    <li>Interlocking &amp; Stonework</li>
+                                    <li>Outdoor Structures (Decks, Gazebos, Fences, &amp; more)</li>
+                                    <li>Garden Beds &amp; Sod Installation</li>
+                                    <li>Pools &amp; Ponds</li>
+                                    <li>Grading, Resloping &amp; Escavation</li>
+                                    <li>Demolition &amp; Disposal</li>
+                                    <li>Tree Removal</li>
+                                    <li>Snow Removal</li>
+                                    <li class="no-bullet">... And much, much more!</li>
+                                </ul>
+                                <a href="gallery.html?filter=construction" class="ghost-button">View Full Construction Gallery</a>
+                            </div>
+                        </div>
+                        <div class="preview-card service-photo-reel" data-category="construction">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dreamscape Maintenance Section -->
+            <section id="service-maintenance" class="services-section svc-reveal">
+                <div class="services-stack">
+                    <div class="split-layout-row">
+                        <div class="service-card" id="cardLuxury">
+                            <div class="service-info card-header">
+                                <h3>Dreamscape Maintenance</h3>
+                                <p class="service-desc">Keep your dreamscape looking its best year-round with our professional maintenance service. From routine lawn care to seasonal planting and pruning, our team is dedicated to preserving the beauty and health of your dreamscape.<br><br>With our service, trust in a team that understands the importance of detail, seasonal variations, and the unique needs of your dreamscape, ensuring it thrives all year round.</p>
+                                <ul class="service-features">
+                                    <li>Routine care</li>
+                                    <li>Seasonal adjustments</li>
+                                    <li>Health-focused</li>
+                                </ul>
+                                <a href="gallery.html?filter=maintenance" class="ghost-button">View Full Maintenance Gallery</a>
+                            </div>
+                        </div>
+                        <div class="preview-card service-photo-reel" data-category="maintenance">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional Services & Offers Section -->
+            <section id="service-extras" class="services-section fade-in parallax-section">
+                <div class="section-bg section-bg-extras"></div>
+                <div class="parallax-overlay"></div>
+                <div class="services-stack parallax-content">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto; width: 100%;">
+                        <!-- Additional Services Card -->
+                        <div class="service-card premium-glass-card" id="cardAdditional">
+                            <div class="service-info card-header">
+                                <h3>Additional Services</h3>
+                                <p class="service-desc">Targeted services to handle specific landscaping needs and enhance your outdoor living experience.</p>
+                                <ul class="service-features">
+                                    <li>Custom Lighting</li>
+                                    <li>Patio Installation</li>
+                                    <li>Pool Design</li>
+                                    <li>Outdoor Kitchens</li>
+                                    <li>Sodding &amp; Seeding</li>
+                                    <li>Tree Removal</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Special Offers Card -->
+                        <div id="cardOffers" class="offers-card service-card premium-glass-card">
+                            <div class="offers-header">
+                                <h3 class="offers-title">Special Offers</h3>
+                                <p class="offers-subtitle">Exclusive deals for new and returning clients</p>
+                            </div>
+                            <div class="offers-grid">
+                                <div class="offer-item">
+                                    <div class="offer-label">New Clients</div>
+                                    <h4 class="offer-name">Free Consultation</h4>
+                                    <p class="offer-detail">First-time customers receive a complimentary consultation on any design project — no commitment required.</p>
+                                </div>
+                                <div class="offer-divider"></div>
+                                <div class="offer-item">
+                                    <div class="offer-label">Maintenance Plans</div>
+                                    <h4 class="offer-name">Recurring Discounts</h4>
+                                    <p class="offer-detail">Save more with a regular schedule.</p>
+                                    <ul class="offer-rates">
+                                        <li><span class="offer-rate-plan">Weekly</span><span class="offer-rate-value">10% off</span></li>
+                                        <li><span class="offer-rate-plan">Bi-weekly</span><span class="offer-rate-value">5% off</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+<footer>
+        <div class="footer-inner">
+            <p class="footer-copyright">
+                &copy; <span id="currentYear"></span> Lotus Landscaping & Construction Inc. 
+                <span class="rights-split">|</span> All Rights Reserved. 
+                <span class="heritage-text">Since 1999.</span>
+            </p>
+            <div class="footer-logo">
+                <img class="footer-logo-img" src="Logo_transparent.png" alt="LLACI">
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Full-Screen Gallery Grid Modal -->
+    <div id="galleryGridModal" class="grid-modal hidden">
+        <div class="grid-modal-header">
+            <h3 class="grid-modal-title">All Projects</h3>
+            <span class="grid-modal-close" id="gridModalClose">&times;</span>
+        </div>
+        <div class="grid-modal-scroll-area">
+            <div class="grid-modal-content" id="galleryGridModalContent">
+                <!-- Thumbnails injected via app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Image Expansion -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <button class="lightbox-nav lightbox-prev" aria-label="Previous image">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <img class="lightbox-content" id="lightbox-img">
+        <button class="lightbox-nav lightbox-next" aria-label="Next image">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <script src="photos.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = window.photoData || {};
+
+            // ── Photo reels ───────────────────────────────────────────
+            document.querySelectorAll('.service-photo-reel').forEach(reel => {
+                const cat = reel.dataset.category;
+                const photos = (data[cat] || []).slice();
+                if (photos.length === 0) return;
+
+                // Shuffle for variety
+                for (let i = photos.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [photos[i], photos[j]] = [photos[j], photos[i]];
+                }
+
+                photos.forEach((src, idx) => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.className = 'reel-slide' + (idx === 0 ? ' active' : '');
+                    img.alt = '';
+                    img.loading = idx === 0 ? 'eager' : 'lazy';
+                    reel.appendChild(img);
+                });
+
+                let current = 0;
+                setInterval(() => {
+                    const slides = reel.querySelectorAll('.reel-slide');
+                    slides[current].classList.remove('active');
+                    current = (current + 1) % slides.length;
+                    slides[current].classList.add('active');
+                }, 4500);
+            });
+
+            // ── Scroll-reveal for service sections ───────────────────
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.svc-reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+
+    <!-- Formspree Integration -->
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+            formspree('initForm', { 
+                formElement: '#contactForm', 
+                formId: 'xgorqnba' 
+            });
+        });
+    </script>
+</body>
+
+</html>
